@@ -392,7 +392,7 @@ def main():
     parser.add_argument("--app", choices=["youtube", "ytmusic", "all"], default="all", help="Which app to build")
     args = parser.parse_args()
 
-    repo_url = "monsivamon/revanced_extended_anddea-apk" 
+    repo_url = os.environ.get("GITHUB_REPOSITORY", "monsivamon/revanced_extended_lavinhoque33-apk") 
     upstream_repo = "lavinhoque33/revanced-patches"
 
     print(f"\n[STEP 1] Fetching release history... (Mode: {args.app.upper()})")
