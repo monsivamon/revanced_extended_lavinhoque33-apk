@@ -1,0 +1,11 @@
+.venv
+__pycache__
+test.py
+
+# --- 以下を追加（自動生成される巨大ファイルやツールを無視） ---
+*.apk
+*.apkm
+bins/
+
+all_sources.bat
+all_sources.txt

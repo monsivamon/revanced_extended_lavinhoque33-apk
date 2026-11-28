@@ -1,0 +1,40 @@
+name: Build RVX (Lavinhoque33) APKs
+
+on:
+  schedule:
+    # 毎日日本時間の深夜1時（UTCの16時）に自動実行
+    - cron: '0 16 * * *'
+  workflow_dispatch: # 手動実行ボタン
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'     
+               
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install chromium || true
+          
+      - name: Run build pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APKMIRROR_PROXY: ${{ secrets.APKMIRROR_PROXY }}
+          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+        run: |
+          mkdir -p bins
+          python -u main.py --app all
