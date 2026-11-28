@@ -1,4 +1,4 @@
-﻿"""Headless-browser fallback for Cloudflare-protected APKMirror pages."""
+"""Headless-browser fallback for Cloudflare-protected APKMirror pages."""
 
 from __future__ import annotations
 

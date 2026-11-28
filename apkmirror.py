@@ -1,4 +1,4 @@
-﻿from dataclasses import dataclass
+from dataclasses import dataclass
 from typing import cast
 from urllib.parse import urlparse
 from bs4 import BeautifulSoup, Tag
